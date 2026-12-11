@@ -24,6 +24,30 @@
           "value": "此题询问强 Bruhat 区间中作为坏对上端点的排列，在排列模式序中是否向上封闭。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal endpoints admit the empty saturated chain with product one. Equal sizes reduce an occurrence to the full list, and the empty pattern has no bad lower-endpoint witness.",
+        "correspondence": {
+          "conclusion": "The containing permutation must be the upper endpoint of some bad interval in its own symmetric group.",
+          "correspondence": "The target binds the sizes and permutations universally. Strictly increasing finite positions describe the occurrence, and separate existential lower endpoints define badness for the two permutations.",
+          "definitions": "Definitions One dot One through One dot Five and Notation Two specify covers, chains, monomial support, bad pairs, bad upper endpoints, and classical pattern occurrences.",
+          "hypotheses": "Each list represents a permutation of its own size. The containing permutation must contain the smaller permutation as a pattern, and the pattern must be bad.",
+          "reviewer": "site-review-rkAf5dSUh-fEGZWYti6SzzLSqR9g0ZIaIUZ5mmhWUak",
+          "scope": "The positive implication represents the original general question. The finite computations and the separate eight-pattern characterization have their own scope.",
+          "source_statement": "Open Problem One on printed page twelve asks whether every permutation containing a bad pattern is itself bad."
+        },
+        "dependencies": "The target imports Mathlib and defines the cover, chain, support, badness, and containment predicates in the frozen file. The support formulation uses positivity of chain coefficients.",
+        "domains": "One-line permutations have each value from one through their size exactly once. Lean ranges over natural sizes, lists of natural values, and finite sets of zero-based positions.",
+        "evidence": {
+          "audit_sha256": "d2048f6eadcd2e6a5394ded826559a9772739cc7315cb28143e87435b84c1cd5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fbbe30955ed22ea6fc6cc7470f96d8f47a60779a6173ac49c03cf198f0a84329"
+        },
+        "nonvacuity": "The paper identifies the permutation four, two, three, one as a bad upper endpoint. It occurs as a pattern in itself and in larger permutations.",
+        "preparer": "site-publication-55988745f9352c029d04a3f52fc78166dfb2f8f5",
+        "reviewer": "site-review-rkAf5dSUh-fEGZWYti6SzzLSqR9g0ZIaIUZ5mmhWUak",
+        "source_sha256": "8b5ef162b5792ef0027a090ccf5fae751601b2f9bb54150252afa5e92208302e",
+        "target_digest": "c06b8846383172f2d2cfda159d3cf08b54b72b8b661a3480eef191333b0df88d"
+      },
       "source": {
         "authors": [
           "Kian C. Shah"
@@ -34,7 +58,7 @@
         "revision": "55988745f9352c029d04a3f52fc78166dfb2f8f5",
         "sha256": "8b5ef162b5792ef0027a090ccf5fae751601b2f9bb54150252afa5e92208302e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c06b8846383172f2d2cfda159d3cf08b54b72b8b661a3480eef191333b0df88d"
     }
   }

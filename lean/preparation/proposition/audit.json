@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The nil constructor represents the empty chain at equal endpoints. Adjacent positions satisfy the intermediate-position test vacuously.",
+      "clause": "bruhat-covers-and-chains",
+      "conclusion": "A cover changes the current list by the given exchange. A sequence of such covers from the lower list to the upper list witnesses comparability.",
+      "definitions": "The swap exchanges the two original entries. The chain constructors give the reflexive and successive-cover cases of a saturated Bruhat chain.",
+      "dependencies": "A valid transposition preserves length and permutation membership. The right position bound also bounds the left and every tested intermediate position.",
+      "hypotheses": "The left position precedes the right one, the right one is in bounds, and the selected values strictly increase from left to right before the swap.",
+      "nonvacuity": "A one-step cover from the permutation one, two to two, one satisfies the stated inequalities and produces a nonempty chain.",
+      "quantifiers": "Each cover chooses a pair of positions in the current permutation. Every position strictly between them is tested for an intermediate value.",
+      "scope_and_credit": "This follows Shah’s Definition One dot One on page two and the one-line notation convention preceding it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty chain has product one, represented by the zero exponent vector. An adjacent cover selects exactly one variable and increments its exponent.",
+      "clause": "chain-weights-and-support",
+      "conclusion": "Adding one to the chosen coordinate in the tail vector yields exactly the support of the chain product. The positive factorial factor preserves support of the interval sum.",
+      "definitions": "A cover label sums variables from the left position through the position before the right one. The chain weight is the product of these labels.",
+      "dependencies": "The polynomial support is the union of chain supports because the contributing monomial coefficients are positive. The number of covers is the inversion-count difference.",
+      "hypotheses": "On a valid chain, the cover bounds and preservation of length keep every selected index in the exponent vector.",
+      "nonvacuity": "A cover spanning two variable indices yields both possible one-variable monomials. Repeated variable choices in a chain add their exponents.",
+      "quantifiers": "At each chain step there is one choice of variable index within the half-open interval determined by the exchanged positions.",
+      "scope_and_credit": "Shah gives the formula in Definition One dot Two and the union in Notation Two on page two. The Lean variable index is one below the printed subscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An incomparable pair fails the existence conjunct. A diagonal interval has the dominant empty chain because a nonempty chain strictly raises inversion count.",
+      "clause": "bad-comparable-pairs",
+      "conclusion": "The negation excludes every chain whose support agrees pointwise with the support union over the same endpoints.",
+      "definitions": "A single-chain Newton polytope means some chain support equals the polynomial support. A bad comparable pair admits no such chain.",
+      "dependencies": "The equivalence uses saturated chains on both sides, and the support union follows from Notation Two.",
+      "hypotheses": "The existence conjunct enforces Bruhat comparability before the negated dominance condition can give a bad pair.",
+      "nonvacuity": "Shah reports that the interval from one, three, two, four to four, two, three, one is bad, so the predicate can hold.",
+      "quantifiers": "There must exist a chain between the endpoints. For a candidate dominant chain, each exponent vector is compared with membership in some chain support.",
+      "scope_and_credit": "This uses Shah’s Definition One dot Three on single-chain Newton polytopes and Definition One dot Four on bad pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sizes zero and one, any lower witness equals the upper endpoint, so the empty chain precludes badness.",
+      "clause": "bad-upper-endpoints",
+      "conclusion": "The chosen lower endpoint and upper endpoint must satisfy the bad-pair predicate at their common size.",
+      "definitions": "Badness of a permutation is defined by its occurrence as the upper endpoint of at least one bad comparable pair.",
+      "dependencies": "The definition uses list permutation of the range starting at one and the failure of dominant-chain support.",
+      "hypotheses": "The target ensures that the upper list is a permutation of the prescribed values. The witness is tested against that same range.",
+      "nonvacuity": "The upper endpoint four, two, three, one is a documented bad permutation with a lower witness at size four.",
+      "quantifiers": "For each candidate upper permutation there is an existential lower permutation witness in the same symmetric group.",
+      "scope_and_credit": "The second sentence of Shah’s Definition One dot Four on page three assigns badness to the top of a bad pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal sizes force the map to use every position. A pattern with more positions cannot occur in a shorter list.",
+      "clause": "classical-pattern-occurrences",
+      "conclusion": "The predicate holds exactly when the selected entries of the containing permutation have the relative order of the pattern.",
+      "definitions": "The position map represents a subsequence. The strict comparison equivalence expresses the same relative order as the pattern.",
+      "dependencies": "The correspondence uses finite positions, strict monotonicity, and comparison of the one-line entries at the selected indices.",
+      "hypotheses": "The goal restricts both lists to permutations of their stated sizes, so all accesses at finite positions are valid.",
+      "nonvacuity": "An identity map witnesses a permutation’s occurrence in itself. A strictly increasing selection can also omit positions.",
+      "quantifiers": "An occurrence existentially chooses a strictly increasing map of finite position sets. Relative order is tested for every ordered pair of pattern indices.",
+      "scope_and_credit": "This implements Shah’s classical pattern containment in Definition One dot Five on printed page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty pattern is never bad, and equal sizes give identical permutations under containment. These cases satisfy the implication.",
+      "clause": "upward-closure-of-badness",
+      "conclusion": "The conclusion is badness of the containing permutation. The antecedent may be any bad pattern, irrespective of its size or chosen lower witness.",
+      "definitions": "The chain of implications uses the finite-position occurrence predicate and the property of being the top of a bad comparable pair.",
+      "dependencies": "The comparison needs only the definitions of badness and containment. The size-ten computation provides finite evidence for one known bad pattern.",
+      "hypotheses": "The lists must represent permutations in their respective symmetric groups, the containing permutation must contain the pattern, and that pattern must be bad.",
+      "nonvacuity": "Shah’s Example Four dot Two and Table Three exhibit a bad pattern of size four, which can also appear in larger sizes.",
+      "quantifiers": "The two sizes and permutation lists are universally quantified. The two badness predicates bind their own lower-endpoint witnesses independently.",
+      "scope_and_credit": "This matches Kian C. Shah’s separately posed Open Problem One on page twelve. His next two numbered questions concern different claims.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fbbe30955ed22ea6fc6cc7470f96d8f47a60779a6173ac49c03cf198f0a84329",
+  "repository": "lean4human/L4H-20261211-190611-2A20-BadPermutationsAreClosedUnderPatternContainment",
+  "reviewer_operation": "site-review-rkAf5dSUh-fEGZWYti6SzzLSqR9g0ZIaIUZ5mmhWUak",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Shah’s Open Problem One states upward closure for every bad pattern. The target includes both permutation domains, the pattern occurrence and badness hypotheses, and badness of the containing permutation. Its supporting clauses cover the definitions needed to interpret the claim, including comparability and exact support union. The following sentence in the source reports finite data for the earlier one-pattern implication.",
+  "source_digest": "8b5ef162b5792ef0027a090ccf5fae751601b2f9bb54150252afa5e92208302e",
+  "target_id": "proposition"
+}
