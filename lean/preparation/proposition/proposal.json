@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use one-line notation for permutations. An upward cover of a permutation $v$ in the strong Bruhat order swaps positions $a<b$ with $v(a)<v(b)$ such that there is no position $a<c<b$ with $v(a)<v(c)<v(b)$. Write $u\\le w$ when there is a saturated chain of these covers from $u$ to $w$, with the empty chain allowed when $u=w$.",
+      "id": "bruhat-covers-and-chains",
+      "lean_fragment": "private def bruhatSwap (u : List Nat) (p : Nat × Nat) : List Nat :=\n  (u.set p.1 (u.getD p.2 0)).set p.2 (u.getD p.1 0)\n\nprivate def IsBruhatCover (u : List Nat) (p : Nat × Nat) : Prop :=\n  p.1 < p.2 ∧ p.2 < u.length ∧ u.getD p.1 0 < u.getD p.2 0 ∧\n    ∀ k, p.1 < k → k < p.2 → ¬ (u.getD p.1 0 < u.getD k 0 ∧ u.getD k 0 < u.getD p.2 0)\n\nprivate inductive BruhatChain : List Nat → List Nat → List (Nat × Nat) → Prop where\n  | nil (u : List Nat) : BruhatChain u u []\n  | cons {u w : List Nat} {p : Nat × Nat} {tail : List (Nat × Nat)} :\n      IsBruhatCover u p → BruhatChain (bruhatSwap u p) w tail → BruhatChain u w (p :: tail)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $u\\le w$ in $S_m$, label a cover swapping positions $a<b$ by $x_a+x_{a+1}+\\cdots+x_{b-1}$ in the variables $x_1,\\ldots,x_{m-1}$. The weight $m_C$ of a saturated chain $C$ is the product of its labels. The Postnikov–Stanley polynomial is\n$$D_u^w=\\frac{1}{r!}\\sum_C m_C,$$\nwhere the sum runs over the saturated chains from $u$ to $w$ and $r=\\ell(w)-\\ell(u)$, with $\\ell$ the inversion count. Its support, the set of exponent vectors of its monomials, is the union of the supports of the chain weights.",
+      "id": "chain-weights-and-support",
+      "lean_fragment": "private def chainHasMonomial (n : Nat) : List (Nat × Nat) → List Nat → Prop\n  | [], m => m = List.replicate (n - 1) 0\n  | p :: tail, m => ∃ k, p.1 ≤ k ∧ k < p.2 ∧\n      ∃ e, chainHasMonomial n tail e ∧ m = e.modify k (· + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polynomial has a single-chain Newton polytope if some chain weight has that full support. A comparable pair $u\\le w$ is bad if this property fails.",
+      "id": "bad-comparable-pairs",
+      "lean_fragment": "private def IsBadBruhatPair (n : Nat) (u w : List Nat) : Prop :=\n  (∃ c, BruhatChain u w c) ∧\n    ¬ ∃ c, BruhatChain u w c ∧\n      ∀ m, chainHasMonomial n c m ↔ ∃ d, BruhatChain u w d ∧ chainHasMonomial n d m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation $w$ in $S_m$ is bad if there exists $u\\in S_m$ such that $u\\le w$ is a bad pair.",
+      "id": "bad-upper-endpoints",
+      "lean_fragment": "private def IsBadBruhatPermutation (n : Nat) (w : List Nat) : Prop :=\n  ∃ u : List Nat, u.Perm (List.range' 1 n) ∧ IsBadBruhatPair n u w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation $w\\in S_n$ contains $\\pi\\in S_k$ as a pattern if there are positions $1\\le i_1<\\cdots<i_k\\le n$ such that, for all $a,b\\in\\{1,\\ldots,k\\}$,\n$$w(i_a)<w(i_b)\\quad\\Longleftrightarrow\\quad\\pi(a)<\\pi(b).$$",
+      "id": "classical-pattern-occurrences",
+      "lean_fragment": "private def ContainsPermutationPattern (k n : Nat) (pat w : List Nat) : Prop :=\n  ∃ positions : Fin k → Fin n, StrictMono positions ∧\n    ∀ i j : Fin k, pat.getD i.val 0 < pat.getD j.val 0 ↔\n      w.getD (positions i).val 0 < w.getD (positions j).val 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of sizes $k$ and $n$ and all permutations $\\pi\\in S_k$ and $w\\in S_n$, if $\\pi$ is bad and $w$ contains $\\pi$ as a pattern, must $w$ be bad?",
+      "id": "upward-closure-of-badness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k n : Nat) (pat w : List Nat),\n    pat.Perm (List.range' 1 k) → w.Perm (List.range' 1 n) →\n    ContainsPermutationPattern k n pat w → IsBadBruhatPermutation k pat →\n    IsBadBruhatPermutation n w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-55988745f9352c029d04a3f52fc78166dfb2f8f5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states upward closure of bad upper endpoints in the classical permutation pattern order. At each size, badness means that for some lower endpoint no single saturated chain produces the full monomial support of the interval.",
+      "credit": "Kian C. Shah posed Open Problem One in the conclusion of his November 2026 preprint on single-chain Newton polytopes of Postnikov–Stanley polynomials.",
+      "motivation": "The question asks whether every permutation containing a bad pattern is itself bad. Shah reports finite evidence for the particular pattern given by four, two, three, one.",
+      "statement": "For every pair of sizes $k$ and $n$ and all permutations $\\pi\\in S_k$ and $w\\in S_n$, if $\\pi$ is bad and $w$ contains $\\pi$ as a pattern, must $w$ be bad?",
+      "title": "Is badness of permutations inherited under pattern containment?"
+    },
+    "zh": {
+      "contribution": "Lean 命题把问题表述为坏上端点在经典排列模式序中的向上封闭性。坏排列须在所属的对称群中有一个下端点，使任何一条饱和链都无法产生该区间的全部单项式支撑。",
+      "credit": "Kian C. Shah 在二零二六年十一月关于 Postnikov–Stanley 多项式单链牛顿多面体的预印本结论中提出开放问题一。",
+      "motivation": "此题询问坏排列作为模式出现在较大排列中时，较大排列是否也必为坏排列。Shah 给出了关于由四、二、三、一组成的特定模式的有限规模证据。",
+      "statement": "对任意两个大小 $k$ 和 $n$，以及任意排列 $\\pi\\in S_k$ 和 $w\\in S_n$，若 $\\pi$ 是坏排列且 $w$ 包含模式 $\\pi$，则 $w$ 是否必为坏排列？",
+      "title": "坏排列在模式包含下是否向上封闭？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190611-2A20-BadPermutationsAreClosedUnderPatternContainment",
+  "review_scope": {
+    "boundary_cases": "Equal endpoints admit the empty saturated chain with product one. Equal sizes reduce an occurrence to the full list, and the empty pattern has no bad lower-endpoint witness.",
+    "correspondence": {
+      "conclusion": "The containing permutation must be the upper endpoint of some bad interval in its own symmetric group.",
+      "correspondence": "The target binds the sizes and permutations universally. Strictly increasing finite positions describe the occurrence, and separate existential lower endpoints define badness for the two permutations.",
+      "definitions": "Definitions One dot One through One dot Five and Notation Two specify covers, chains, monomial support, bad pairs, bad upper endpoints, and classical pattern occurrences.",
+      "hypotheses": "Each list represents a permutation of its own size. The containing permutation must contain the smaller permutation as a pattern, and the pattern must be bad.",
+      "reviewer": "site-review-rkAf5dSUh-fEGZWYti6SzzLSqR9g0ZIaIUZ5mmhWUak",
+      "scope": "The positive implication represents the original general question. The finite computations and the separate eight-pattern characterization have their own scope.",
+      "source_statement": "Open Problem One on printed page twelve asks whether every permutation containing a bad pattern is itself bad."
+    },
+    "dependencies": "The target imports Mathlib and defines the cover, chain, support, badness, and containment predicates in the frozen file. The support formulation uses positivity of chain coefficients.",
+    "domains": "One-line permutations have each value from one through their size exactly once. Lean ranges over natural sizes, lists of natural values, and finite sets of zero-based positions.",
+    "nonvacuity": "The paper identifies the permutation four, two, three, one as a bad upper endpoint. It occurs as a pattern in itself and in larger permutations.",
+    "preparer": "site-publication-55988745f9352c029d04a3f52fc78166dfb2f8f5",
+    "reviewer": "site-review-rkAf5dSUh-fEGZWYti6SzzLSqR9g0ZIaIUZ5mmhWUak",
+    "source_sha256": "8b5ef162b5792ef0027a090ccf5fae751601b2f9bb54150252afa5e92208302e",
+    "target_digest": "c06b8846383172f2d2cfda159d3cf08b54b72b8b661a3480eef191333b0df88d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kian C. Shah"
+    ],
+    "locator": "Section Five, Conclusion, Open Problems and Perspectives, Open Problem One, printed page twelve.",
+    "path": "README.md",
+    "prior_credit": "Kian C. Shah posed this question in the cited preprint.",
+    "revision": "55988745f9352c029d04a3f52fc78166dfb2f8f5",
+    "sha256": "8b5ef162b5792ef0027a090ccf5fae751601b2f9bb54150252afa5e92208302e"
+  },
+  "source_digest": "8b5ef162b5792ef0027a090ccf5fae751601b2f9bb54150252afa5e92208302e",
+  "sources": {
+    "README.md": {
+      "sha256": "8b5ef162b5792ef0027a090ccf5fae751601b2f9bb54150252afa5e92208302e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def bruhatSwap (u : List Nat) (p : Nat × Nat) : List Nat :=\n  (u.set p.1 (u.getD p.2 0)).set p.2 (u.getD p.1 0)\n\nprivate def IsBruhatCover (u : List Nat) (p : Nat × Nat) : Prop :=\n  p.1 < p.2 ∧ p.2 < u.length ∧ u.getD p.1 0 < u.getD p.2 0 ∧\n    ∀ k, p.1 < k → k < p.2 → ¬ (u.getD p.1 0 < u.getD k 0 ∧ u.getD k 0 < u.getD p.2 0)\n\nprivate inductive BruhatChain : List Nat → List Nat → List (Nat × Nat) → Prop where\n  | nil (u : List Nat) : BruhatChain u u []\n  | cons {u w : List Nat} {p : Nat × Nat} {tail : List (Nat × Nat)} :\n      IsBruhatCover u p → BruhatChain (bruhatSwap u p) w tail → BruhatChain u w (p :: tail)\n\nprivate def chainHasMonomial (n : Nat) : List (Nat × Nat) → List Nat → Prop\n  | [], m => m = List.replicate (n - 1) 0\n  | p :: tail, m => ∃ k, p.1 ≤ k ∧ k < p.2 ∧\n      ∃ e, chainHasMonomial n tail e ∧ m = e.modify k (· + 1)\n\nprivate def IsBadBruhatPair (n : Nat) (u w : List Nat) : Prop :=\n  (∃ c, BruhatChain u w c) ∧\n    ¬ ∃ c, BruhatChain u w c ∧\n      ∀ m, chainHasMonomial n c m ↔ ∃ d, BruhatChain u w d ∧ chainHasMonomial n d m\n\nprivate def IsBadBruhatPermutation (n : Nat) (w : List Nat) : Prop :=\n  ∃ u : List Nat, u.Perm (List.range' 1 n) ∧ IsBadBruhatPair n u w\n\nprivate def ContainsPermutationPattern (k n : Nat) (pat w : List Nat) : Prop :=\n  ∃ positions : Fin k → Fin n, StrictMono positions ∧\n    ∀ i j : Fin k, pat.getD i.val 0 < pat.getD j.val 0 ↔\n      w.getD (positions i).val 0 < w.getD (positions j).val 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k n : Nat) (pat w : List Nat),\n    pat.Perm (List.range' 1 k) → w.Perm (List.range' 1 n) →\n    ContainsPermutationPattern k n pat w → IsBadBruhatPermutation k pat →\n    IsBadBruhatPermutation n w\n",
+    "state": "preparing",
+    "target_digest": "c06b8846383172f2d2cfda159d3cf08b54b72b8b661a3480eef191333b0df88d"
+  },
+  "target_id": "proposition"
+}
