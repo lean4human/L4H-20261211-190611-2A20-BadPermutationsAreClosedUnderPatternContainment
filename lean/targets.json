@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190611-2A20-BadPermutationsAreClosedUnderPatternContainment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of sizes $k$ and $n$ and all permutations $\\pi\\in S_k$ and $w\\in S_n$, if $\\pi$ is bad and $w$ contains $\\pi$ as a pattern, must $w$ be bad?",
+          "title": "Is badness of permutations inherited under pattern containment?",
+          "value": "The question asks whether bad upper endpoints of strong Bruhat intervals form an upward-closed set in the permutation pattern order."
+        },
+        "zh": {
+          "statement": "对任意两个大小 $k$ 和 $n$，以及任意排列 $\\pi\\in S_k$ 和 $w\\in S_n$，若 $\\pi$ 是坏排列且 $w$ 包含模式 $\\pi$，则 $w$ 是否必为坏排列？",
+          "title": "坏排列在模式包含下是否向上封闭？",
+          "value": "此题询问强 Bruhat 区间中作为坏对上端点的排列，在排列模式序中是否向上封闭。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kian C. Shah"
+        ],
+        "locator": "Section Five, Conclusion, Open Problems and Perspectives, Open Problem One, printed page twelve.",
+        "path": "README.md",
+        "prior_credit": "Kian C. Shah posed this question in the cited preprint.",
+        "revision": "55988745f9352c029d04a3f52fc78166dfb2f8f5",
+        "sha256": "8b5ef162b5792ef0027a090ccf5fae751601b2f9bb54150252afa5e92208302e"
+      },
+      "state": "preparing",
+      "target_digest": "c06b8846383172f2d2cfda159d3cf08b54b72b8b661a3480eef191333b0df88d"
+    }
+  }
 }
